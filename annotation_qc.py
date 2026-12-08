@@ -30,10 +30,11 @@ def validate_ratings(ratings):
             problems.append(where + ": must be an object")
             continue
         for key in ("item_id", "annotator", "label"):
-            if not r.get(key):
+            value = r.get(key)
+            if value is None or value == "":
                 problems.append(where + ": missing '%s'" % key)
         key = (r.get("item_id"), r.get("annotator"))
-        if None not in key:
+        if None not in key and "" not in key:
             if key in seen:
                 problems.append(where + ": duplicate rating for item %s by %s" % key)
             seen.add(key)
