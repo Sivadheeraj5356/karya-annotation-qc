@@ -127,6 +127,17 @@ def test_report_mentions_gate_and_kappa():
     assert "Gate: PASS" in text and "kappa" in text.lower()
 
 
+def test_accepts_falsy_but_present_values():
+    ratings = [r("i1", "a", 0), r("i1", "b", 1), r(0, "a", False)]
+    assert qc.validate_ratings(ratings) == []
+
+
+def test_rejects_blank_and_null_values():
+    ratings = [r("", "a", "x"), r("i1", None, "x"), r("i2", "a", None)]
+    problems = qc.validate_ratings(ratings)
+    assert len(problems) == 3
+
+
 if __name__ == "__main__":
     fns = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
     failed = 0
